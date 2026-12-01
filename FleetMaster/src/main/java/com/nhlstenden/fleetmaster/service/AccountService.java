@@ -14,6 +14,7 @@ public class AccountService
     
     public AccountService()
     {
+//        dummy data, remove later
         this.accounts.add(new WarehouseEmployee("nocivelli.lorenzo@nhl.com", "hash123", "Lorenzo", "", "Admin"));
         this.accounts.add(new WarehouseEmployee("joao.pedro@nhl.com", "hash567", "JP", ".", "Janitor"));
     }

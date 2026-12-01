@@ -15,6 +15,10 @@ public class Location
     private String address;
     private String locationType;
     
+    protected Location()
+    {
+    }
+    
     public Location(String name, String address, String locationType)
     {
         this.name = name;
