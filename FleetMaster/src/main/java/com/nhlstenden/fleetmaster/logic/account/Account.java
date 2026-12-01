@@ -16,7 +16,13 @@ public abstract class Account
     private String name;
     private String filterPreferences;
     private String role;
-    
+
+    // Required by JPA when loading accounts from the database
+    protected Account()
+    {
+
+    }
+
     public Account(String emailAddress, String passwordHash, String name, String filterPreferences, String role)
     {
         this.emailAddress = emailAddress;
