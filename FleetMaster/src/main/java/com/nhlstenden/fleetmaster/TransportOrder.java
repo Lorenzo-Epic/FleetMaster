@@ -29,6 +29,18 @@ public class TransportOrder
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "company_id", nullable = false)
     private Company company;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "vehicle_id", nullable = false)
+    private Vehicle vehicle;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "driver_user_id")
+    private UserAccount driver;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "pickup_location_id")
+    private Location pickupLocation;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "delivery_location_id")
+    private Location deliveryLocation;
     
     public String getOrderId()
     {

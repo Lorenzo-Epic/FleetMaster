@@ -205,7 +205,7 @@ CREATE TABLE "Invitation" (
     accpeted_company_id CHAR(10)
         REFERENCES "Company"(company_id),
 
-    invited_emal TEXT,
+    invited_email TEXT,
     status TEXT,
     sent_at TIMESTAMPTZ,
     accepted_at TIMESTAMPTZ,
