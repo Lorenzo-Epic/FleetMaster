@@ -1,28 +1,75 @@
 package com.nhlstenden.fleetmaster;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "Location")
+@Table(name = "\"Location\"", schema = "fleetmaster")
 public class Location
 {
     @Id
-    @GeneratedValue
+    @Size(max = 10)
+    @Column(name = "location_id", nullable = false, length = 10)
+    private String locationId;
+    @Column(name = "name", length = Integer.MAX_VALUE)
     private String name;
+    @Column(name = "address", length = Integer.MAX_VALUE)
     private String address;
+    @Column(name = "location_type", length = Integer.MAX_VALUE)
     private String locationType;
+    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "company_id", nullable = false)
+    private Company company;
     
-    protected Location()
+    public String getLocationId()
     {
+        return this.locationId;
     }
     
-    public Location(String name, String address, String locationType)
+    public void setLocationId(String locationId)
+    {
+        this.locationId = locationId;
+    }
+    
+    public String getName()
+    {
+        return this.name;
+    }
+    
+    public void setName(String name)
     {
         this.name = name;
+    }
+    
+    public String getAddress()
+    {
+        return this.address;
+    }
+    
+    public void setAddress(String address)
+    {
         this.address = address;
+    }
+    
+    public String getLocationType()
+    {
+        return this.locationType;
+    }
+    
+    public void setLocationType(String locationType)
+    {
         this.locationType = locationType;
+    }
+    
+    public Company getCompany()
+    {
+        return this.company;
+    }
+    
+    public void setCompany(Company company)
+    {
+        this.company = company;
     }
 }

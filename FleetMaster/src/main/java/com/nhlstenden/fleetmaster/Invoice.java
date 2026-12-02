@@ -1,59 +1,66 @@
 package com.nhlstenden.fleetmaster;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
-import java.math.BigInteger;
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 
 @Entity
-@Table(name = "Invoice")
+@Table(name = "\"Invoice\"", schema = "fleetmaster")
 public class Invoice
 {
     @Id
-    @GeneratedValue
-    private LocalDate date;
+    @Size(max = 10)
+    @Column(name = "invoice_id", nullable = false, length = 10)
+    private String invoiceId;
+    @Column(name = "invoice_date")
+    private LocalDate invoiceDate;
+    @Column(name = "due_date")
     private LocalDate dueDate;
+    @Column(name = "billing_period_start")
     private LocalDate billingPeriodStart;
-    private LocalDate billingPeriodEnd;
-    private BigInteger subtotal;
-    private float percentageOfDiscountApplied;
-    private BigInteger totalAmount;
+    @Column(name = "blling_period_end")
+    private LocalDate bllingPeriodEnd;
+    @Column(name = "subtotal", precision = 12, scale = 2)
+    private BigDecimal subtotal;
+    @Column(name = "discount_amount", precision = 12, scale = 2)
+    private BigDecimal discountAmount;
+    @Column(name = "total_amount", precision = 12, scale = 2)
+    private BigDecimal totalAmount;
+    @Column(name = "payment_status", length = Integer.MAX_VALUE)
     private String paymentStatus;
-    private LocalDate paymentDate;
+    @Column(name = "paid_at")
+    private OffsetDateTime paidAt;
+    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "subscription_id", nullable = false)
+    private Subscription subscription;
+    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "discount_award_id", nullable = false)
+    private DiscountAward discountAward;
     
-    protected Invoice()
+    public String getInvoiceId()
     {
+        return this.invoiceId;
     }
     
-    public Invoice(LocalDate date, LocalDate dueDate, LocalDate billingPeriodStart, LocalDate billingPeriodEnd, BigInteger subtotal, float percentageOfDiscountApplied, BigInteger totalAmount, String paymentStatus, LocalDate paymentDate)
+    public void setInvoiceId(String invoiceId)
     {
-        this.date = date;
-        this.dueDate = dueDate;
-        this.billingPeriodStart = billingPeriodStart;
-        this.billingPeriodEnd = billingPeriodEnd;
-        this.subtotal = subtotal;
-        this.percentageOfDiscountApplied = percentageOfDiscountApplied;
-        this.totalAmount = totalAmount;
-        this.paymentStatus = paymentStatus;
-        this.paymentDate = paymentDate;
+        this.invoiceId = invoiceId;
     }
     
-    public LocalDate getDate()
+    public LocalDate getInvoiceDate()
     {
-        return this.date;
+        return this.invoiceDate;
     }
     
-    public void setDate(LocalDate date)
+    public void setInvoiceDate(LocalDate invoiceDate)
     {
-        if (date == null)
-        {
-            throw new IllegalArgumentException("date cannot be null");
-        }
-        
-        this.date = date;
+        this.invoiceDate = invoiceDate;
     }
     
     public LocalDate getDueDate()
@@ -63,11 +70,6 @@ public class Invoice
     
     public void setDueDate(LocalDate dueDate)
     {
-        if (dueDate == null)
-        {
-            throw new IllegalArgumentException("dueDate cannot be null");
-        }
-        
         this.dueDate = dueDate;
     }
     
@@ -78,79 +80,46 @@ public class Invoice
     
     public void setBillingPeriodStart(LocalDate billingPeriodStart)
     {
-        if (billingPeriodStart == null)
-        {
-            throw new IllegalArgumentException("billingPeriodStart cannot be null");
-        }
-        
         this.billingPeriodStart = billingPeriodStart;
     }
     
-    public LocalDate getBillingPeriodEnd()
+    public LocalDate getBllingPeriodEnd()
     {
-        return this.billingPeriodEnd;
+        return this.bllingPeriodEnd;
     }
     
-    public void setBillingPeriodEnd(LocalDate billingPeriodEnd)
+    public void setBllingPeriodEnd(LocalDate bllingPeriodEnd)
     {
-        if (billingPeriodEnd == null)
-        {
-            throw new IllegalArgumentException("billingPeriodEnd cannot be null");
-        }
-        
-        this.billingPeriodEnd = billingPeriodEnd;
+        this.bllingPeriodEnd = bllingPeriodEnd;
     }
     
-    public BigInteger getSubtotal()
+    public BigDecimal getSubtotal()
     {
         return this.subtotal;
     }
     
-    public void setSubtotal(BigInteger subtotal)
+    public void setSubtotal(BigDecimal subtotal)
     {
-        if (subtotal == null)
-        {
-            throw new IllegalArgumentException("subtotal cannot be null");
-        }
-        if (subtotal.signum() < 0)
-        {
-            throw new IllegalArgumentException("subtotal cannot be less than 0");
-        }
-        
         this.subtotal = subtotal;
     }
     
-    public float getPercentageOfDiscountApplied()
+    public BigDecimal getDiscountAmount()
     {
-        return this.percentageOfDiscountApplied;
+        return this.discountAmount;
     }
     
-    public void setPercentageOfDiscountApplied(float percentageOfDiscountApplied)
+    public void setDiscountAmount(BigDecimal discountAmount)
     {
-        if (percentageOfDiscountApplied < 0)
-        {
-            throw new IllegalArgumentException("percentageOfDiscountApplied cannot be less than 0");
-        }
-        
-        this.percentageOfDiscountApplied = percentageOfDiscountApplied;
+        this.discountAmount = discountAmount;
     }
     
-    public BigInteger getTotalAmount()
+    public BigDecimal getTotalAmount()
     {
         return this.totalAmount;
     }
     
-    public void setTotalAmount(BigInteger totalAmount)
+    public void setTotalAmount(BigDecimal totalAmount)
     {
-        if (totalAmount == null)
-        {
-            throw new IllegalArgumentException("totalAmount cannot be null");
-        }
-        if (totalAmount.signum() < 0)
-        {
-            throw new IllegalArgumentException("totalAmount cannot be less than 0");
-        }
-        
         this.totalAmount = totalAmount;
     }
     
@@ -161,26 +130,36 @@ public class Invoice
     
     public void setPaymentStatus(String paymentStatus)
     {
-        if (paymentStatus == null || paymentStatus.isBlank())
-        {
-            throw new IllegalArgumentException("paymentStatus cannot be null or blank");
-        }
-        
         this.paymentStatus = paymentStatus;
     }
     
-    public LocalDate getPaymentDate()
+    public OffsetDateTime getPaidAt()
     {
-        return this.paymentDate;
+        return this.paidAt;
     }
     
-    public void setPaymentDate(LocalDate paymentDate)
+    public void setPaidAt(OffsetDateTime paidAt)
     {
-        if (paymentDate == null)
-        {
-            throw new IllegalArgumentException("paymentDate cannot be null");
-        }
-        
-        this.paymentDate = paymentDate;
+        this.paidAt = paidAt;
+    }
+    
+    public Subscription getSubscription()
+    {
+        return this.subscription;
+    }
+    
+    public void setSubscription(Subscription subscription)
+    {
+        this.subscription = subscription;
+    }
+    
+    public DiscountAward getDiscountAward()
+    {
+        return this.discountAward;
+    }
+    
+    public void setDiscountAward(DiscountAward discountAward)
+    {
+        this.discountAward = discountAward;
     }
 }

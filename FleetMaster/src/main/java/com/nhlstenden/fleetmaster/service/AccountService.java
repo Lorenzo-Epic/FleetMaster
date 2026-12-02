@@ -1,7 +1,6 @@
 package com.nhlstenden.fleetmaster.service;
 
 import com.nhlstenden.fleetmaster.logic.account.Account;
-import com.nhlstenden.fleetmaster.logic.account.WarehouseEmployee;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -14,9 +13,7 @@ public class AccountService
     
     public AccountService()
     {
-//        dummy data, remove later
-        this.accounts.add(new WarehouseEmployee("nocivelli.lorenzo@nhl.com", "hash123", "Lorenzo", "", "Admin"));
-        this.accounts.add(new WarehouseEmployee("joao.pedro@nhl.com", "hash567", "JP", ".", "Janitor"));
+//        add dummy data here for testing (optional)
     }
     
     public List<Account> getAccounts()

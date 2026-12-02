@@ -1,9 +1,6 @@
 package com.nhlstenden.fleetmaster;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 
 import java.time.OffsetDateTime;
@@ -16,8 +13,8 @@ public class Invitation
     @Size(max = 10)
     @Column(name = "invitation_id", nullable = false, length = 10)
     private String invitationId;
-    @Column(name = "invited_emal", length = Integer.MAX_VALUE)
-    private String invitedEmal;
+    @Column(name = "invited_email", length = Integer.MAX_VALUE)
+    private String invitedEmail;
     @Column(name = "status", length = Integer.MAX_VALUE)
     private String status;
     @Column(name = "sent_at")
@@ -26,6 +23,15 @@ public class Invitation
     private OffsetDateTime acceptedAt;
     @Column(name = "expires_at")
     private OffsetDateTime expiresAt;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "sender_company_id")
+    private Company senderCompany;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "accpeted_company_id")
+    private Company accpetedCompany;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "company_id")
+    private Company company;
     
     public String getInvitationId()
     {
@@ -37,14 +43,14 @@ public class Invitation
         this.invitationId = invitationId;
     }
     
-    public String getInvitedEmal()
+    public String getInvitedEmail()
     {
-        return this.invitedEmal;
+        return this.invitedEmail;
     }
     
-    public void setInvitedEmal(String invitedEmal)
+    public void setInvitedEmail(String invitedEmail)
     {
-        this.invitedEmal = invitedEmal;
+        this.invitedEmail = invitedEmail;
     }
     
     public String getStatus()
@@ -85,5 +91,35 @@ public class Invitation
     public void setExpiresAt(OffsetDateTime expiresAt)
     {
         this.expiresAt = expiresAt;
+    }
+    
+    public Company getSenderCompany()
+    {
+        return this.senderCompany;
+    }
+    
+    public void setSenderCompany(Company senderCompany)
+    {
+        this.senderCompany = senderCompany;
+    }
+    
+    public Company getAccpetedCompany()
+    {
+        return this.accpetedCompany;
+    }
+    
+    public void setAccpetedCompany(Company accpetedCompany)
+    {
+        this.accpetedCompany = accpetedCompany;
+    }
+    
+    public Company getCompany()
+    {
+        return this.company;
+    }
+    
+    public void setCompany(Company company)
+    {
+        this.company = company;
     }
 }

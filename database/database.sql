@@ -176,8 +176,8 @@ CREATE TABLE "LoadingActivity" (
     activity_id CHAR(10) PRIMARY KEY,
 
     -- Reference inferred from the column name.
-    registered_by_user_id CHAR(10)
-        REFERENCES "UserAccount"(user_id),
+    -- registered_by_user_id CHAR(10)
+    --     REFERENCES "UserAccount"(user_id),
 
     activity_type TEXT,
     occurred_at TIMESTAMPTZ NOT NULL,
@@ -205,7 +205,7 @@ CREATE TABLE "Invitation" (
     accpeted_company_id CHAR(10)
         REFERENCES "Company"(company_id),
 
-    invited_emal TEXT,
+    invited_email TEXT,
     status TEXT,
     sent_at TIMESTAMPTZ,
     accepted_at TIMESTAMPTZ,
