@@ -9,6 +9,8 @@ services:
       - postgres_password
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./FleetMaster/database/database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
+      - ./FleetMaster/database/accounts.sql:/docker-entrypoint-initdb.d/02-accounts.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
