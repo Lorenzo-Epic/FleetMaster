@@ -1,0 +1,43 @@
+/* Header */
+header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: var(--sidebar-width);
+  position: sticky;
+  background-color: var(--light-grey);
+  color: var(--font-color);
+  border-left: 1px solid var(--dark-grey);
+  border-bottom: 1px solid var(--dark-grey);
+}
+
+.userName,
+.location {
+  padding: 0 var(--padding-sides) 0 var(--padding-sides);
+  color: var(--dark-grey);
+}
+
+/* Header log out button */
+.logout-container {
+  padding: 0 var(--padding-sides) 0 var(--padding-sides);
+  height: var(--header-height);
+  border-left: 1px solid var(--dark-grey);
+}
+
+.logout-container:hover {
+  cursor: pointer;
+  background-color: var(--mid-grey);
+}
+
+.logout {
+  width: fit-content;
+  height: 100%;
+  padding: 0;
+  display: inline-block;
+  border: 0;
+  background-color: inherit;
+  cursor: inherit;
+  color: var(--font-color);
+  font-weight: bold;
+}
