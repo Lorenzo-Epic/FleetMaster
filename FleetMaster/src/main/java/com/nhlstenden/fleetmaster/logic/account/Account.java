@@ -5,6 +5,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+//Incorrectly implemented example but still used in account service
+
 @Entity
 @Table(name = "accounts")
 public abstract class Account
@@ -16,13 +18,13 @@ public abstract class Account
     private String name;
     private String filterPreferences;
     private String role;
-
+    
     // Required by JPA when loading accounts from the database
     protected Account()
     {
-
+    
     }
-
+    
     public Account(String emailAddress, String passwordHash, String name, String filterPreferences, String role)
     {
         this.emailAddress = emailAddress;
