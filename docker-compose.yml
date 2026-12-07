@@ -11,6 +11,8 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./FleetMaster/database/database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
       - ./FleetMaster/database/accounts.sql:/docker-entrypoint-initdb.d/02-accounts.sql:ro
+      - ./FleetMaster/database/init.sql:/docker-entrypoint-initdb.d/03-init.sql:ro
+      - ./FleetMaster/database/dummydata.sql:/docker-entrypoint-initdb.d/04-dummydata.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -32,6 +34,11 @@ services:
         target: spring.datasource.password
     ports:
       - "8081:8080"
+
+  adminer:
+    image: adminer:5
+    ports:
+      - "127.0.0.1:8082:8080"
 
 secrets:
   postgres_password:

@@ -1,10 +1,12 @@
-package com.nhlstenden.fleetmaster;
+package com.nhlstenden.fleetmaster.table;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "\"Vehicle\"", schema = "fleetmaster")
@@ -30,6 +32,10 @@ public class Vehicle
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "company_id", nullable = false)
     private Company company;
+    //    not in the SQL table for Vehicle but this makes it easier to see the maintainance records
+//      attached to vehicle.
+    @OneToMany(mappedBy = "vehicle")
+    private List<Maintenance> maintenanceRecords = new ArrayList<>();
     
     public String getVehicleId()
     {
@@ -49,6 +55,16 @@ public class Vehicle
     public void setRegistrationNumber(String registrationNumber)
     {
         this.registrationNumber = registrationNumber;
+    }
+    
+    public List<Maintenance> getMaintenanceRecords()
+    {
+        return this.maintenanceRecords;
+    }
+    
+    public void setMaintenanceRecords(List<Maintenance> maintenanceRecords)
+    {
+        this.maintenanceRecords = new ArrayList<>(maintenanceRecords);
     }
     
     public String getVehicleType()
@@ -109,5 +125,10 @@ public class Vehicle
     public void setCompany(Company company)
     {
         this.company = company;
+    }
+    
+    public void addMaintenanceRecord(Maintenance maintenanceRecord)
+    {
+        this.maintenanceRecords.add(maintenanceRecord);
     }
 }

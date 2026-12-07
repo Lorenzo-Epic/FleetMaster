@@ -1,4 +1,4 @@
-package com.nhlstenden.fleetmaster;
+package com.nhlstenden.fleetmaster.table;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;

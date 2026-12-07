@@ -1,31 +1,28 @@
-package com.nhlstenden.fleetmaster;
+package com.nhlstenden.fleetmaster.controller;
 
-import com.nhlstenden.fleetmaster.logic.account.Account;
-import com.nhlstenden.fleetmaster.service.AccountService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.nhlstenden.fleetmaster.table.UserAccount;
+import com.nhlstenden.fleetmaster.table.Vehicle;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RestController
 public class WelcomeController
 {
-    @Autowired
-    private AccountService accountService;
+    private UserAccount userAccount;
+    private Vehicle vehicle;
     
     @GetMapping("/accounts")
-    public List<Account> getAllAccounts()
+    public String getEmail()
     {
-        return this.accountService.getAccounts();
+        return this.userAccount.getEmail();
     }
     
     @PostMapping("/accounts")
-    public void addAccount(@RequestBody Account account)
+    public void addAccount(@RequestBody String email)
     {
-        this.accountService.addAccount(account);
+        this.userAccount.setEmail(email);
     }
     
     @GetMapping("/welcome")
