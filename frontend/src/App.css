@@ -1,4 +1,3 @@
-/* Layout */
 .layout {
   display: flex;
   min-height: 100vh;
@@ -6,4 +5,5 @@
 
 .main-area {
   flex: 1;
+  min-width: 0;
 }

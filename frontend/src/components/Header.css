@@ -1,26 +1,30 @@
-/* Header */
 header {
   height: var(--header-height);
+  min-width: max-content;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  margin-left: var(--sidebar-width);
   position: sticky;
   background-color: var(--light-grey);
   color: var(--font-color);
-  border-left: 1px solid var(--dark-grey);
   border-bottom: 1px solid var(--dark-grey);
 }
 
 .userName,
+.userRole,
 .location {
   padding: 0 var(--padding-sides) 0 var(--padding-sides);
   color: var(--dark-grey);
 }
 
-/* Header log out button */
+.userName {
+  font-weight: bold;
+}
+
 .logout-container {
-  padding: 0 var(--padding-sides) 0 var(--padding-sides);
+  box-sizing: border-box;
+  padding: 0 var(--padding-sides);
   height: var(--header-height);
   border-left: 1px solid var(--dark-grey);
 }

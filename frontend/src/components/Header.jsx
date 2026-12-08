@@ -1,10 +1,11 @@
 import "./Header.css";
 
-function Header() {
+function Header({name, role, location}) {
   return (
     <header>
-      <div className="userName">Name</div>
-      <div className="location">Location</div>
+      <div className="userName">{name}</div>
+      <div className="userRole">{role}</div>
+      <div className="location">{location}</div>
       <div className="logout-container">
         <button className="logout">Log Out</button>
       </div>
