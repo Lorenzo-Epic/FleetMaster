@@ -1,6 +1,6 @@
 import "./Header.css";
 
-function Header({name, role, location}) {
+function Header({ name, role, location }) {
   return (
     <header>
       <div className="userName">{name}</div>
