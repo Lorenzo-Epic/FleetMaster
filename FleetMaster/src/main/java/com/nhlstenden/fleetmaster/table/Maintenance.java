@@ -2,7 +2,6 @@ package com.nhlstenden.fleetmaster.table;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
@@ -11,9 +10,9 @@ import java.time.LocalDate;
 public class Maintenance
 {
     @Id
-    @Size(max = 10)
-    @Column(name = "maintenance_id", nullable = false, length = 10)
-    private String maintenanceId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "maintenance_id")
+    private Integer maintenanceId;
     @Column(name = "maintenance_date")
     private LocalDate maintenanceDate;
     @Column(name = "maintenance_type", length = Integer.MAX_VALUE)
@@ -25,12 +24,12 @@ public class Maintenance
     @JoinColumn(name = "vehicle_id", nullable = false)
     private Vehicle vehicle;
     
-    public String getMaintenanceId()
+    public Integer getMaintenanceId()
     {
         return this.maintenanceId;
     }
     
-    public void setMaintenanceId(String maintenanceId)
+    public void setMaintenanceId(Integer maintenanceId)
     {
         this.maintenanceId = maintenanceId;
     }

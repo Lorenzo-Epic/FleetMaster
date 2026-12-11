@@ -49,3 +49,7 @@ In that file, put a password for the database
 
 ## Rules:
 - When creating a PR, if the code changed is different from the Class Diagram, ERD or other documentation, the modified documentation must be changed to reflect that and be added to the PR
+
+
+## Advice:
+- When writing and testing code, don't forget to run something like `docker compose up -d --build` to update your code! (me when I forget and just wonder why my code's not working)

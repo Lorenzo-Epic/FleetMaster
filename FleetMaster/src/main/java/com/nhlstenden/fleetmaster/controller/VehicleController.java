@@ -2,6 +2,7 @@ package com.nhlstenden.fleetmaster.controller;
 
 import com.nhlstenden.fleetmaster.service.VehicleService;
 import com.nhlstenden.fleetmaster.table.Vehicle;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -10,16 +11,16 @@ import java.util.List;
 @RestController
 public class VehicleController
 {
-    private final VehicleService vehicleService;
+    private final VehicleService service;
     
-    public VehicleController(VehicleService vehicleService)
+    public VehicleController(VehicleService service)
     {
-        this.vehicleService = vehicleService;
+        this.service = service;
     }
     
-    @GetMapping("/vehicles")
+    @GetMapping(value = "/vehicles", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<Vehicle> getVehicles()
     {
-        return this.vehicleService.findAll();
+        return this.service.findAll();
     }
 }

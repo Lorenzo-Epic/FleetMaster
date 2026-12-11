@@ -104,7 +104,7 @@ CREATE TABLE "TransportOrder" (
     delivery_location_id INT
         REFERENCES "Location"(location_id),
 
-    load_type TEXT,
+    load_type load_type_enum,
     load_weight_kg NUMERIC(12, 3),
     planned_pickup_at TIMESTAMPTZ,
     planned_delivery_at TIMESTAMPTZ,
