@@ -1,0 +1,23 @@
+table {
+    margin: 0 auto; /*to centre it within a parent container horizontally*/
+    border-spacing: 0;
+    border: 1px solid var(--font-color);
+}
+
+th {
+    font-size: 20px;
+    padding: 10px;
+}
+
+tr:nth-child(even) {
+    background-color: var(--mid-grey);
+}
+
+tr:nth-child(odd) {
+    background-color: var(--light-grey);
+}
+
+td {
+    padding: 10px;
+    border-top: 1px solid var(--font-color);
+}

@@ -1,0 +1,52 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  width: 20vw;
+  min-width: max-content;
+  height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--mid-grey);
+  color: var(--font-color);
+  border-right: 1px solid var(--dark-grey);
+}
+
+.companyName {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+  font-size: 24px;
+  font-weight: bold;
+  padding: var(--sidebar-padding);
+  border-bottom: 1px solid var(--dark-grey);
+}
+
+.sidebar ul {
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  list-style-type: none;
+}
+
+.sidebar button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--sidebar-padding);
+  text-align: left;
+  border: 0;
+  background-color: inherit;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+  background-color: var(--light-grey);
+}
+
+.sidebar button:hover {
+  cursor: pointer;
+}
