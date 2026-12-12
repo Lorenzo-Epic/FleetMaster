@@ -1,19 +1,21 @@
-package com.nhlstenden.fleetmaster;
+package com.nhlstenden.fleetmaster.table;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "\"Vehicle\"", schema = "fleetmaster")
 public class Vehicle
 {
     @Id
-    @Size(max = 10)
-    @Column(name = "vehicle_id", nullable = false, length = 10)
-    private String vehicleId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "vehicle_id")
+    private Integer vehicleId;
     @Column(name = "registration_number", length = Integer.MAX_VALUE)
     private String registrationNumber;
     @Column(name = "vehicle_type", length = Integer.MAX_VALUE)
@@ -26,17 +28,23 @@ public class Vehicle
     private Integer manufactureYear;
     @Column(name = "operational_status", length = Integer.MAX_VALUE)
     private String operationalStatus;
+    @JsonIgnore
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "company_id", nullable = false)
     private Company company;
+    //    not in the SQL table for Vehicle but this makes it easier to see the maintainance records
+//      attached to vehicle.
+    @JsonIgnore
+    @OneToMany(mappedBy = "vehicle")
+    private List<Maintenance> maintenanceRecords = new ArrayList<>();
     
-    public String getVehicleId()
+    public Integer getVehicleId()
     {
         return this.vehicleId;
     }
     
-    public void setVehicleId(String vehicleId)
+    public void setVehicleId(Integer vehicleId)
     {
         this.vehicleId = vehicleId;
     }
@@ -49,6 +57,16 @@ public class Vehicle
     public void setRegistrationNumber(String registrationNumber)
     {
         this.registrationNumber = registrationNumber;
+    }
+    
+    public List<Maintenance> getMaintenanceRecords()
+    {
+        return this.maintenanceRecords;
+    }
+    
+    public void setMaintenanceRecords(List<Maintenance> maintenanceRecords)
+    {
+        this.maintenanceRecords = new ArrayList<>(maintenanceRecords);
     }
     
     public String getVehicleType()
@@ -109,5 +127,10 @@ public class Vehicle
     public void setCompany(Company company)
     {
         this.company = company;
+    }
+    
+    public void addMaintenanceRecord(Maintenance maintenanceRecord)
+    {
+        this.maintenanceRecords.add(maintenanceRecord);
     }
 }
