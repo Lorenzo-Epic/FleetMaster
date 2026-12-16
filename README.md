@@ -41,10 +41,11 @@ survives `docker compose down`. Adding `--volumes` deletes that database data.
 
 
 ## Secrets
-
 In repository root, create a directory named `.secrets`.
 In that directory, create a file 'postgres_password.txt'.
-In that file, put a password for the database
+Create another file called 'api_password.txt'
+In each file, put two different passwords.
+One password is for the DB, one is for their API
 
 
 ## Rules:
